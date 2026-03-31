@@ -1,0 +1,72 @@
+Here is your full Replit prompt — copy everything below:
+
+Rebuild and improve the existing BoardPrep AI web app with the following changes. Do not start from scratch — fix and upgrade what exists.
+
+🔧 Bug Fixes — Fix These First:
+	1.	Fix the runtime error “Can’t find variable: Layers” that is crashing the app
+	2.	Fix all Study Focus topic buttons — Pharmacology, Pathology, Physiology, Anatomy, Microbiology and all others — they must be clickable and lead to their own dedicated study page
+	3.	Fix the flashcard screenshot upload feature — it must successfully accept an image, read it with AI, and return a structured flashcard
+	4.	Fix the Upgrade to Pro button — it must redirect to the Polar.sh payment page correctly and return the user to a Pro dashboard after successful payment
+
+📚 Fix The Subject List — Make It Broad and Complete:
+NCLEX subjects must include everything a nursing student needs from first year through board exam — not just board prep topics. Include:
+Anatomy & Physiology, Microbiology, Nutrition & Diet Therapy, Fundamentals of Nursing, Medical-Surgical Nursing, Pharmacology, Pathophysiology, Pediatric Nursing, Maternal & Newborn Nursing, Mental Health & Psychiatric Nursing, Community & Public Health Nursing, Gerontological Nursing, Leadership & Management, Ethics & Legal Concepts, Safety & Infection Control, Health Promotion & Maintenance, Psychosocial Integrity, Basic Care & Comfort, Reduction of Risk Potential, Physiological Adaptation, Management of Care
+USMLE Step 1 subjects must include:
+Anatomy, Physiology, Biochemistry & Molecular Biology, Pharmacology, Pathology, Microbiology, Immunology, Behavioral Sciences, Biostatistics & Epidemiology, Cardiovascular System, Renal System, Pulmonary System, Gastrointestinal System, Endocrine System, Reproductive System, Musculoskeletal System, Neurology, Hematology & Oncology, Dermatology
+USMLE Step 2 subjects must include:
+Internal Medicine, General Surgery, Pediatrics, Obstetrics & Gynecology, Psychiatry, Family Medicine, Emergency Medicine, Preventive Medicine, Neurology, Dermatology, Orthopedics, Radiology Basics, Ethics & Patient Communication
+Each subject must open its own dedicated page with study content, flashcards and practice questions specific to that topic. Students should be able to start from foundational subjects like Anatomy & Physiology and build upward — the app serves nursing and medical students at ALL stages of school, not just people days away from their board exam.
+
+🎨 Redesign The Feel — Warm, Interactive and Engaging:
+The current design is too plain and static. Redesign the entire app to feel warm, calming and engaging — like a supportive senior nurse or doctor is guiding you through the content. The goal is to make students feel comfortable, motivated and want to come back every day — not stressed or pressured.
+Design guidelines:
+	∙	Keep the navy, white and green color palette but make it warmer and more inviting
+	∙	Add smooth, calm animations when navigating between pages
+	∙	Add a satisfying but gentle visual response when a user answers correctly — a soft green glow or smooth checkmark animation, nothing loud or flashy
+	∙	Add a soft gentle visual response when a user answers incorrectly — calming, never harsh or discouraging
+	∙	Add warm encouraging micro-messages throughout — examples: “You’re doing great”, “That was a tough one, here’s why”, “Take your time”, “You’ve got this”
+	∙	Add optional soft ambient background study sounds — lo-fi or white noise — that users can toggle on or off
+	∙	Add smooth page transitions so the app feels fluid not jarring
+	∙	Add anatomy and body system diagrams as visual aids on relevant topic pages
+	∙	The overall tone must feel like a safe, encouraging study environment — never competitive, never pressuring
+There must be NO leaderboards, NO XP points, NO rankings, NO competitive elements of any kind. Students are already under pressure from their exams — this app should be their calm place to learn.
+
+🧠 Interactive Study Features:
+	1.	AI Feedback on wrong answers — when a user gets a question wrong, the AI must explain why in plain warm human language, not just show “incorrect.” It should feel like a tutor talking to you
+	2.	Flashcard Generator — user uploads a UWorld screenshot, AI reads it and generates a clean structured flashcard with question, answer and key explanation
+	3.	Spaced Repetition — cards answered correctly appear less often, cards answered incorrectly appear more frequently, with a visible next review date per card
+	4.	Adaptive Difficulty — questions gradually increase in difficulty as the user’s accuracy improves across sessions. Levels are Beginner, Intermediate, Advanced, Expert — shown gently without pressure
+	5.	Audio Questions — some questions play an audio clip and the user answers based on what they hear — relevant for heart sounds, lung sounds, patient scenarios
+	6.	Visual Questions — image-based questions using diagrams, lab results, clinical images
+	7.	Daily Gentle Goal — a soft progress bar showing daily study activity, purely encouraging — not a strict quota or pressure tool
+
+💳 Payment — Polar.sh Integration:
+Integrate Polar.sh as the sole payment processor. Do not use Stripe or PayPal.
+Set up three access tiers:
+	∙	Free Tier — 30 questions per day, access to all subjects, basic flashcards, no payment required, email signup only
+	∙	Pro Tier — $8.99 per month — unlimited questions, unlimited flashcards, audio and visual questions, screenshot-to-flashcard upload, full progress analytics, spaced repetition, adaptive difficulty
+	∙	Exam Bundle — $20.99 one-time payment — full Pro access for 90 days, ideal for students with an upcoming exam date
+When a free user hits their daily limit, show a warm friendly upgrade prompt — not an aggressive paywall. Make it feel like an invitation not a block.
+After a successful Polar.sh payment, the user must be automatically redirected to the Pro dashboard with all Pro features unlocked. Handle the post-payment redirect correctly so users do not land back on the free dashboard after paying.
+
+📊 Dashboard Improvements:
+	∙	Keep the NCLEX / USMLE tab split
+	∙	Make the stats cards (Exam Readiness, Accuracy, Study Streak, Current Level) feel warmer — add subtle color and gentle iconography
+	∙	Add a “Where to start” recommendation for new users — suggest beginning with Anatomy & Physiology if they haven’t studied yet
+	∙	Recent Activity chart must show actual study data once the user begins studying
+	∙	Remove any cold or clinical language — replace with warm conversational copy throughout
+
+📱 General:
+	∙	Fully mobile responsive — optimized for phone use first
+	∙	Fast load times
+	∙	The “Made with Replit” badge can remain but must not overlap any content
+	∙	No competitive features of any kind anywhere in the app
+
+🚀 How To Use This
+	1.	Open your project on replit.com
+	2.	Click the AI Agent button
+	3.	Paste the entire prompt above
+	4.	Let it run — it may take several minutes
+	5.	Test every button and feature after it finishes
+	6.	Screenshot anything still broken and bring it back here — we’ll fix it together
+This is the most detailed prompt we’ve written so far — it should transform the app completely. Ready to paste it in?​​​​​​​​​​​​​​​​

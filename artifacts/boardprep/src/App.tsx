@@ -18,10 +18,11 @@ import UsmleHub from "@/pages/usmle-hub";
 import Flashcards from "@/pages/flashcards";
 import Practice from "@/pages/practice";
 import Upgrade from "@/pages/upgrade";
+import SubjectStudy from "@/pages/subject-study";
 
 const queryClient = new QueryClient();
 
-function ProtectedRoute({ component: Component, ...rest }: { component: React.ComponentType<any> }) {
+function ProtectedRoute({ component: Component, ...rest }: { component: React.ComponentType<any>, [key: string]: any }) {
   const [, setLocation] = useLocation();
   const { data: user, isLoading } = useGetMe({
     query: { retry: false }
@@ -41,9 +42,7 @@ function ProtectedRoute({ component: Component, ...rest }: { component: React.Co
     );
   }
 
-  if (!user) {
-    return null; // Will redirect
-  }
+  if (!user) return null;
 
   return <Component {...rest} />;
 }
@@ -68,9 +67,7 @@ function PublicOnlyRoute({ component: Component, ...rest }: { component: React.C
     );
   }
 
-  if (user) {
-    return null; // Will redirect
-  }
+  if (user) return null;
 
   return <Component {...rest} />;
 }
@@ -84,12 +81,27 @@ function Router() {
         <Route path="/register"><PublicOnlyRoute component={Register} /></Route>
         
         <Route path="/dashboard"><ProtectedRoute component={Dashboard} /></Route>
+        
         <Route path="/nclex"><ProtectedRoute component={NclexHub} /></Route>
         <Route path="/usmle"><ProtectedRoute component={UsmleHub} /></Route>
         
+        {/* Topic study pages */}
+        <Route path="/nclex/topic/:topic">
+          {(params) => (
+            <ProtectedRoute component={SubjectStudy} examType="NCLEX" topic={params.topic} />
+          )}
+        </Route>
+        <Route path="/usmle/topic/:topic">
+          {(params) => (
+            <ProtectedRoute component={SubjectStudy} examType="USMLE" topic={params.topic} />
+          )}
+        </Route>
+
+        {/* Flashcards */}
         <Route path="/nclex/flashcards"><ProtectedRoute component={() => <Flashcards examType="NCLEX" />} /></Route>
         <Route path="/usmle/flashcards"><ProtectedRoute component={() => <Flashcards examType="USMLE" />} /></Route>
         
+        {/* Practice */}
         <Route path="/nclex/practice"><ProtectedRoute component={() => <Practice examType="NCLEX" />} /></Route>
         <Route path="/usmle/practice"><ProtectedRoute component={() => <Practice examType="USMLE" />} /></Route>
         

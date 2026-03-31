@@ -113,8 +113,8 @@ router.post("/questions/:id/answer", requireAuth, async (req, res): Promise<void
   }
 
   const [user] = await db.select().from(usersTable).where(eq(usersTable.id, userId));
-  if (!user.isPro && user.dailyQuestionsUsed >= 10) {
-    res.status(403).json({ error: "Daily limit reached", message: "You've reached your daily question limit. Upgrade to Pro for unlimited questions." });
+  if (!user.isPro && user.dailyQuestionsUsed >= 30) {
+    res.status(403).json({ error: "Daily limit reached", message: "You've reached your 30 free questions for today. Upgrade to Pro for unlimited questions." });
     return;
   }
 
