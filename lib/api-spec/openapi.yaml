@@ -1,22 +1,30 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: BoardPrep AI API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: flashcards
+    description: Flashcard management
+  - name: questions
+    description: Practice questions
+  - name: progress
+    description: User progress and dashboard
+  - name: spaced-repetition
+    description: Spaced repetition scheduling
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +32,442 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Log in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Log out
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /flashcards:
+    get:
+      operationId: getFlashcards
+      tags: [flashcards]
+      summary: Get user's flashcards
+      parameters:
+        - name: examType
+          in: query
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+        - name: topic
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlashcardListResponse"
+
+    post:
+      operationId: createFlashcard
+      tags: [flashcards]
+      summary: Create a flashcard manually
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFlashcardRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flashcard"
+
+  /flashcards/generate:
+    post:
+      operationId: generateFlashcard
+      tags: [flashcards]
+      summary: Generate flashcard from image using AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateFlashcardRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flashcard"
+
+  /flashcards/{id}:
+    get:
+      operationId: getFlashcard
+      tags: [flashcards]
+      summary: Get a flashcard
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flashcard"
+
+    delete:
+      operationId: deleteFlashcard
+      tags: [flashcards]
+      summary: Delete a flashcard
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /flashcards/{id}/review:
+    post:
+      operationId: reviewFlashcard
+      tags: [flashcards]
+      summary: Submit a flashcard review result
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewFlashcardRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flashcard"
+
+  /flashcards/due:
+    get:
+      operationId: getDueFlashcards
+      tags: [flashcards]
+      summary: Get flashcards due for review today
+      parameters:
+        - name: examType
+          in: query
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlashcardListResponse"
+
+  /questions:
+    get:
+      operationId: getQuestions
+      tags: [questions]
+      summary: Get practice questions
+      parameters:
+        - name: examType
+          in: query
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+            enum: [beginner, intermediate, advanced, expert]
+        - name: topic
+          in: query
+          schema:
+            type: string
+        - name: questionType
+          in: query
+          schema:
+            type: string
+            enum: [text, image, audio]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuestionListResponse"
+
+  /questions/{id}:
+    get:
+      operationId: getQuestion
+      tags: [questions]
+      summary: Get a single question
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Question"
+
+  /questions/{id}/answer:
+    post:
+      operationId: answerQuestion
+      tags: [questions]
+      summary: Submit an answer to a question
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnswerQuestionRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnswerResult"
+
+  /questions/adaptive:
+    get:
+      operationId: getAdaptiveQuestions
+      tags: [questions]
+      summary: Get questions adapted to user's current level
+      parameters:
+        - name: examType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdaptiveSessionResponse"
+
+  /progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: Get user's overall progress dashboard
+      parameters:
+        - name: examType
+          in: query
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgressDashboard"
+
+  /progress/topics:
+    get:
+      operationId: getTopicBreakdown
+      tags: [progress]
+      summary: Get per-topic performance breakdown
+      parameters:
+        - name: examType
+          in: query
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TopicBreakdownResponse"
+
+  /progress/activity:
+    get:
+      operationId: getRecentActivity
+      tags: [progress]
+      summary: Get recent study activity for streak/calendar
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityResponse"
+
+  /progress/difficulty-level:
+    get:
+      operationId: getUserDifficultyLevel
+      tags: [progress]
+      summary: Get user's current adaptive difficulty level per exam type
+      parameters:
+        - name: examType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [NCLEX, USMLE]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DifficultyLevelResponse"
+
+  /progress/session:
+    post:
+      operationId: recordSession
+      tags: [progress]
+      summary: Record a completed study session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecordSessionRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +475,374 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required: [error]
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+        name:
+          type: string
+      required: [email, password, name]
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required: [email, password]
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        message:
+          type: string
+      required: [user]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+        isPro:
+          type: boolean
+        dailyFlashcardsUsed:
+          type: integer
+        dailyQuestionsUsed:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, email, name, isPro, dailyFlashcardsUsed, dailyQuestionsUsed, createdAt]
+
+    Flashcard:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        examType:
+          type: string
+          enum: [NCLEX, USMLE]
+        topic:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+        explanation:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced, expert]
+        repetitionInterval:
+          type: integer
+        repetitionCount:
+          type: integer
+        easeFactor:
+          type: number
+        nextReviewAt:
+          type: string
+          format: date-time
+          nullable: true
+        lastReviewedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, userId, examType, topic, question, answer, explanation, difficulty, repetitionInterval, repetitionCount, easeFactor, createdAt]
+
+    FlashcardListResponse:
+      type: object
+      properties:
+        flashcards:
+          type: array
+          items:
+            $ref: "#/components/schemas/Flashcard"
+        total:
+          type: integer
+      required: [flashcards, total]
+
+    CreateFlashcardRequest:
+      type: object
+      properties:
+        examType:
+          type: string
+          enum: [NCLEX, USMLE]
+        topic:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+        explanation:
+          type: string
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced, expert]
+      required: [examType, topic, question, answer, explanation]
+
+    GenerateFlashcardRequest:
+      type: object
+      properties:
+        imageBase64:
+          type: string
+        examType:
+          type: string
+          enum: [NCLEX, USMLE]
+        topic:
+          type: string
+      required: [imageBase64, examType]
+
+    ReviewFlashcardRequest:
+      type: object
+      properties:
+        quality:
+          type: integer
+          minimum: 0
+          maximum: 5
+      required: [quality]
+
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+        examType:
+          type: string
+          enum: [NCLEX, USMLE]
+        topic:
+          type: string
+        questionText:
+          type: string
+        questionType:
+          type: string
+          enum: [text, image, audio]
+        imageUrl:
+          type: string
+          nullable: true
+        audioUrl:
+          type: string
+          nullable: true
+        options:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuestionOption"
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced, expert]
+        difficultyScore:
+          type: integer
+      required: [id, examType, topic, questionText, questionType, options, difficulty, difficultyScore]
+
+    QuestionOption:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+      required: [id, text]
+
+    QuestionListResponse:
+      type: object
+      properties:
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Question"
+        total:
+          type: integer
+      required: [questions, total]
+
+    AnswerQuestionRequest:
+      type: object
+      properties:
+        selectedOptionId:
+          type: string
+        timeSpentSeconds:
+          type: integer
+      required: [selectedOptionId, timeSpentSeconds]
+
+    AnswerResult:
+      type: object
+      properties:
+        correct:
+          type: boolean
+        correctOptionId:
+          type: string
+        explanation:
+          type: string
+        topic:
+          type: string
+        difficulty:
+          type: string
+      required: [correct, correctOptionId, explanation, topic, difficulty]
+
+    AdaptiveSessionResponse:
+      type: object
+      properties:
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Question"
+        currentDifficulty:
+          type: string
+          enum: [beginner, intermediate, advanced, expert]
+        timerSeconds:
+          type: integer
+      required: [questions, currentDifficulty, timerSeconds]
+
+    ProgressDashboard:
+      type: object
+      properties:
+        totalQuestionsAnswered:
+          type: integer
+        totalFlashcardsReviewed:
+          type: integer
+        accuracyPercentage:
+          type: number
+        studyStreakDays:
+          type: integer
+        examReadinessPercent:
+          type: number
+        currentDifficulty:
+          type: string
+          enum: [beginner, intermediate, advanced, expert]
+        weakTopics:
+          type: array
+          items:
+            type: string
+        strongTopics:
+          type: array
+          items:
+            type: string
+        flashcardsDueToday:
+          type: integer
+        dailyFlashcardsLimit:
+          type: integer
+        dailyQuestionsLimit:
+          type: integer
+        dailyFlashcardsUsed:
+          type: integer
+        dailyQuestionsUsed:
+          type: integer
+      required: [totalQuestionsAnswered, totalFlashcardsReviewed, accuracyPercentage, studyStreakDays, examReadinessPercent, currentDifficulty, weakTopics, strongTopics, flashcardsDueToday, dailyFlashcardsLimit, dailyQuestionsLimit, dailyFlashcardsUsed, dailyQuestionsUsed]
+
+    TopicPerformance:
+      type: object
+      properties:
+        topic:
+          type: string
+        correct:
+          type: integer
+        total:
+          type: integer
+        accuracy:
+          type: number
+      required: [topic, correct, total, accuracy]
+
+    TopicBreakdownResponse:
+      type: object
+      properties:
+        topics:
+          type: array
+          items:
+            $ref: "#/components/schemas/TopicPerformance"
+      required: [topics]
+
+    DailyActivity:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        questionsAnswered:
+          type: integer
+        flashcardsReviewed:
+          type: integer
+        studyMinutes:
+          type: integer
+      required: [date, questionsAnswered, flashcardsReviewed, studyMinutes]
+
+    ActivityResponse:
+      type: object
+      properties:
+        activity:
+          type: array
+          items:
+            $ref: "#/components/schemas/DailyActivity"
+        currentStreak:
+          type: integer
+        longestStreak:
+          type: integer
+      required: [activity, currentStreak, longestStreak]
+
+    DifficultyLevelResponse:
+      type: object
+      properties:
+        examType:
+          type: string
+        currentDifficulty:
+          type: string
+          enum: [beginner, intermediate, advanced, expert]
+        accuracyAtCurrentLevel:
+          type: number
+        timerSeconds:
+          type: integer
+        nextLevelThreshold:
+          type: number
+      required: [examType, currentDifficulty, accuracyAtCurrentLevel, timerSeconds, nextLevelThreshold]
+
+    RecordSessionRequest:
+      type: object
+      properties:
+        examType:
+          type: string
+          enum: [NCLEX, USMLE]
+        sessionType:
+          type: string
+          enum: [questions, flashcards]
+        durationMinutes:
+          type: integer
+        questionsAnswered:
+          type: integer
+        correctAnswers:
+          type: integer
+      required: [examType, sessionType, durationMinutes]

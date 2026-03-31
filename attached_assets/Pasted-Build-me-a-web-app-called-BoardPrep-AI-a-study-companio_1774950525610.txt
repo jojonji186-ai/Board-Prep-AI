@@ -1,0 +1,17 @@
+Build me a web app called BoardPrep AI — a study companion for medical students preparing for NCLEX and USMLE board exams. The app should have two sections accessible from the homepage: one for NCLEX and one for USMLE. Both sections share the same features but are kept separate.
+Core Features:
+	1.	Flashcard Generator — users can upload a screenshot or image from UWorld. The app uses AI to read the image and automatically generate a structured flashcard with the question, answer, and key explanation pulled from the image.
+	2.	Practice Questions — a question bank interface with multiple choice questions, detailed explanations after each answer, and a visible timer. Questions should increase in difficulty and timer intensity automatically as the user progresses and scores higher. Include visual questions (image-based) and audio questions (audio clip plays, user answers based on what they hear).
+	3.	Progress Dashboard — a clean dashboard showing total questions answered, accuracy percentage, weak topics, strong topics, study streak in days, and a visual progress bar toward exam readiness.
+	4.	Spaced Repetition — flashcards the user gets wrong appear more frequently. Cards they consistently get right appear less often. Show the user their next scheduled review date per card.
+	5.	Adaptive Difficulty — track user performance over time. As accuracy improves, automatically increase question difficulty level (beginner, intermediate, advanced, expert) and reduce timer length to simulate real exam pressure.
+Access & Monetization:
+	∙	Users can sign up with email for free
+	∙	Free tier: 20 flashcards, 10 practice questions per day, basic dashboard
+	∙	Paid tier (Pro): unlimited flashcards, unlimited questions, audio/visual questions, full dashboard, spaced repetition
+	∙	Show a clean upgrade prompt when free users hit their daily limit
+Design:
+	∙	Clean, modern medical aesthetic — dark navy and white with green accents
+	∙	Mobile responsive
+	∙	Simple top navigation with: Home, NCLEX, USMLE, Dashboard, Upgrade to Pro
+	∙	Landing page that explains what BoardPrep AI does with a clear “Get Started Free” button
